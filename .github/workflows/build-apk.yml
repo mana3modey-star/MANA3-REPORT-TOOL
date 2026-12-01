@@ -1,0 +1,25 @@
+name: MANA3 Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: kivy/buildozer
+
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Build APK
+        run: yes | buildozer android debug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MANA3-APK
+          path: bin/*.apk
